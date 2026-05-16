@@ -1,0 +1,306 @@
+.maps-page {
+  position: relative;
+  min-height: calc(100vh - var(--topbar-h));
+  padding: 68px 48px 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* LEAFLET FIX */
+
+.leaflet-pane,
+.leaflet-top,
+.leaflet-bottom,
+.leaflet-control {
+  z-index: 400 !important;
+}
+
+.page-title {
+  color: var(--txt);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.8vw, 49px);
+  text-align: center;
+  margin: 8px 0 43px;
+}
+
+/* MAP */
+
+.map-frame {
+  position: relative;
+  z-index: 1;
+  width: min(829px, 100%);
+  aspect-ratio: 829 / 551;
+  overflow: hidden;
+  border-radius: 21px;
+  background: #d9d4c4;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+/* ZOOM */
+
+.map-zoom-controls {
+  position: absolute;
+  top: 40px;
+  left: 55px;
+  width: 59px;
+  height: 112px;
+  background: #0b0b0c;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  z-index: 2000;
+}
+
+.zoom-btn {
+  width: 100%;
+  height: 50%;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+/* SEARCH */
+
+.search-box {
+  position: relative;
+  z-index: 2000;
+  width: min(828px, 100%);
+  min-height: 64px;
+  margin-top: 37px;
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  background: #09090a;
+  border-radius: 22px;
+}
+
+.search-icon {
+  position: relative;
+  width: 21px;
+  height: 21px;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+.search-icon::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  bottom: -5px;
+  width: 12px;
+  height: 3px;
+  background: white;
+  transform: rotate(45deg);
+}
+
+.search-box input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: white;
+  font-size: 22px;
+}
+
+/* LIST */
+
+.bureaux-list {
+  position: absolute;
+  bottom: 120px;
+  left: 55px;
+  width: 320px;
+  max-height: 300px;
+  overflow-y: auto;
+  background: rgba(9, 9, 10, 0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2500;
+}
+
+.bureau-card {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bureau-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(5px);
+}
+
+.bureau-info h3 {
+  color: white;
+  margin: 0;
+}
+
+.bureau-info p {
+  color: #949496;
+  margin-top: 5px;
+}
+
+.status-badge {
+  background: #76bce4;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* SIDE PANEL */
+
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: -450px;
+  width: 450px;
+  height: 100vh;
+  background: #f8f9fa;
+  z-index: 5000;
+
+  transition:
+    right 0.4s ease,
+    opacity 0.3s ease,
+    transform 0.3s ease;
+
+  opacity: 0;
+
+  transform: translateX(40px);
+
+  overflow-y: auto;
+
+  padding: 45px 35px;
+
+  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.4);
+}
+
+.side-panel.open {
+  right: 0;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.panel-header {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.close-btn {
+  position: absolute;
+  top: -15px;
+  right: -10px;
+  background: transparent;
+  border: 0;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+.panel-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0b0b0c;
+}
+
+.bureau-image-container {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 16px;
+  margin-bottom: 30px;
+}
+
+.bureau-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-group label {
+  display: block;
+  font-size: 12px;
+  color: #7a8ba3;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.badge-black {
+  background: black;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.register-btn {
+  color: white;
+  margin-top: 30px;
+  width: 100%;
+  padding: 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #76bce4;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-icon {
+  width: 20px;
+  margin-right: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .maps-page {
+    padding: 30px 15px 50px;
+  }
+
+  .map-zoom-controls {
+    left: 15px;
+    top: 20px;
+  }
+
+  .bureaux-list {
+    left: 15px;
+    width: calc(100% - 30px);
+  }
+
+  .side-panel {
+    width: 100%;
+    right: -100%;
+  }
+
+  .side-panel.open {
+    right: 0;
+  }
+}

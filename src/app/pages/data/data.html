@@ -1,0 +1,83 @@
+<section class="data-page">
+  <header class="data-header">
+    <h1 class="analytics-title">VOTE ANALYTICS</h1>
+    <p>Vérification cryptographique en temps réel et flux d'indicateurs.</p>
+  </header>
+
+  <section class="analytics-panel">
+    <div class="panel-header">
+      <h2>Progression des indicateurs cles</h2>
+
+      <div class="kpi-badge">
+        <span class="kpi-dot" aria-hidden="true"></span>
+        <span class="kpi-label">Taux de participation</span>
+        <span class="kpi-value">
+          {{ participationRate }}%
+        </span>
+      </div>
+    </div>
+
+    <div class="analytics-grid">
+      <div class="chart-area" aria-label="Graphique progression des indicateurs">
+        <div class="chart-y-labels" aria-hidden="true">
+          <span>100%</span>
+          <span>75%</span>
+          <span>50%</span>
+          <span>25%</span>
+          <span>0%</span>
+        </div>
+
+        <svg class="chart-svg" viewBox="0 0 420 280" preserveAspectRatio="none" aria-hidden="true">
+          <polyline
+            [attr.points]="progressPoints"
+            fill="none"
+            stroke="#6db8e8"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="miter"
+          />
+        </svg>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>REGION</th>
+            <th>INDICATEUR</th>
+            <th>VALEUR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of analyticsData">
+            <td>{{ item.region }}</td>
+            <td>{{ item.indicator }}</td>
+            <td>{{ item.value }}%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="stats-row" aria-label="Statistiques principales">
+    <article class="stat-card">
+      <div class="stat-label">TOTAL DES VOTES</div>
+      <div class="stat-value">
+        {{ totalVotes | number }}
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-label">FREQUENCE DU BLOCKCHAIN</div>
+      <div class="stat-value">
+        {{ blockchainFrequency }}s
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-label">EFFICACITE DES NOEUDS</div>
+      <div class="stat-value">
+        {{ nodeEfficiency }}%
+      </div>
+    </article>
+  </section>
+</section>

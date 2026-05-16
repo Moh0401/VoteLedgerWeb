@@ -1,0 +1,107 @@
+<!-- Affichage des erreurs -->
+<div class="error-container" *ngIf="error">
+  <div class="error-banner">
+    <span class="error-icon">⚠️</span>
+    <span class="error-text">{{ error }}</span>
+  </div>
+</div>
+
+<!-- Zone de chargement -->
+<div class="loading-container" *ngIf="loading">
+  <div class="spinner"></div>
+  <p>Vérification en cours...</p>
+</div>
+
+<!-- Affichage de l'audit (reste inchangé) -->
+<section class="verification-page" *ngIf="auditResult && !loading">
+  <header class="verification-header">
+    <h1>AUDIT DE VÉRIFICATION INTÉGRALE</h1>
+    <p>
+      Comparaison temps réel entre les nœuds de la blockchain VoteLedger et<br>
+      les registres centralisés officiels
+    </p>
+  </header>
+
+  <section class="audit-grid">
+    <article class="audit-panel proof-panel">
+      <div [class]="auditResult.divergenceDetected ? 'pill pill-danger' : 'pill pill-outline'">
+        <span class="shield-icon">🛡</span>
+        {{ auditResult.statusLabel }}
+      </div>
+
+      <p class="audit-id">ID: {{ auditResult.verificationId }}</p>
+
+      <div class="hash-card">
+        <div class="hash-label">HASH DE PREUVE (BLOCKCHAIN)</div>
+        <p class="hash-value">{{ auditResult.proofHash }}</p>
+      </div>
+
+      <div class="timestamp-row">
+        <span>Horadatage</span>
+        <strong>{{ auditResult.timestamp | date:'dd MMMM yyyy - HH:mm:ss' }}</strong>
+      </div>
+
+      <div class="comparison-card">
+        <div class="comparison-item">
+          <span>DONNÉES TERRAIN (BLOCKCHAIN)</span>
+          <strong [class.text-danger]="auditResult.divergenceDetected">
+            {{ auditResult.blockchainFieldData | number }}
+          </strong>
+          <div class="progress-line active"></div>
+        </div>
+
+        <div class="comparison-item">
+          <span>DONNÉES CENTRALISÉES (CENI)</span>
+          <strong>{{ auditResult.officialCentralData | number }}</strong>
+          <div class="progress-line" [class.divergent]="auditResult.divergenceDetected"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="audit-panel result-panel">
+      <div class="pill" [ngClass]="auditResult.divergenceDetected ? 'pill-danger' : 'pill-success'">
+        <span class="success-icon">!</span>
+        {{ auditResult.divergenceDetected ? 'ALERTE : DIVERGENCE' : 'SUCCÈS : AUCUNE DIVERGENCE' }}
+      </div>
+
+      <p class="danger-text" [style.color]="auditResult.divergenceDetected ? '#ff4d4d' : '#2ecc71'">
+        STATUT : {{ auditResult.severity }}
+      </p>
+
+      <div class="result-card">
+        <div class="result-title">Vérification-<br>Scrutin Intègre</div>
+
+        <button class="download-btn" (click)="downloadPV()">
+          <span class="file-icon">📄</span>
+          Télécharger le PV Original
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <section class="audit-stats">
+    <article class="stat-card">
+      <div class="stat-label">NŒUDS CONNECTÉS</div>
+      <div class="stat-value">{{ auditResult.connectedNodes }}</div>
+    </article>
+
+    <article class="stat-card zk-card">
+      <div class="stat-label">DERNIÈRE PREUVE ZK</div>
+      <div class="zk-content">
+        <span class="zk-icon">🔐</span>
+        <div>
+          <strong>{{ auditResult.zkProofLabel }}</strong>
+          <span>Validité confirmée par consensus</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-label">TEMPS DE RÉPONSE</div>
+      <div class="stat-value">{{ auditResult.responseTimeMs }}ms</div>
+      <div class="stat-note">LATENCE ULTRA-BASSE</div>
+    </article>
+  </section>
+
+  <button class="btn-audit" style="margin-top: 30px" (click)="reset()">Nouvelle vérification</button>
+</section>

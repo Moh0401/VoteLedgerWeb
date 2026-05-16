@@ -1,0 +1,85 @@
+<h1 class="audit-title">AUDIT DE VÉRIFICATION INTÉGRALE</h1>
+<p class="page-subtitle">Comparaison temps réel entre les nœuds de la blockchain VoteLedger et<br>les registres centralisés officiels</p>
+ 
+<div class="audit-grid">
+  <!-- LEFT CARD -->
+  <div class="audit-card">
+    <div class="status-badge ok">🛡 PV IDENTIQUE À LA BLOCKCHAIN</div>
+    <div class="pv-id">ID: VLT-2026-X8</div>
+ 
+    <div class="hash-block">
+      <div class="hash-label">HASH DE PREUVE</div>
+      <div class="hash-value">0x71c923f5e12a4f6d89b1c20394857a2b901c3a4f</div>
+    </div>
+ 
+    <div class="timestamp-row">
+      <span>Horodatage</span>
+      <span class="timestamp-val">20 Mai 2026 - 20:15:34</span>
+    </div>
+ 
+    <div class="data-compare">
+      <div class="data-row">
+        <div class="data-row-label">DONNÉS TERRAIN (BC)</div>
+        <div class="data-row-value">14.240</div>
+        <div class="data-bar" style="background:var(--blue)"></div>
+      </div>
+      <div class="data-row">
+        <div class="data-row-label">DONNÉS CENTRALISÉS</div>
+        <div class="data-row-value" style="color:var(--red)">14.538</div>
+        <div class="data-bar" style="background:var(--red)"></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- RIGHT CARD - ALERT -->
+  <div class="audit-card alert-card">
+    <div class="status-badge alert">⚠ ALERTE : DIVERGENCE DÉTECTÉE</div>
+    <div class="danger-tag critical">DANGER: CRITICAL</div>
+ 
+    <table class="candidates-table">
+      <thead>
+        <tr>
+          <th>CANDIDAT</th>
+          <th>BLOCKCHAIN</th>
+          <th>OFFICIEL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of candidates" [class.diverge]="c.diverge">
+          <td>{{ c.name }}</td>
+          <td>{{ c.blockchain }}</td>
+          <td>{{ c.officiel }}</td>
+        </tr>
+      </tbody>
+    </table>
+ 
+    <div class="divergence-warning">
+      Divergence Majeure Détectée Sur Le Candidat X. Les Données De La Blockchain (Source Immuable) Contredisent Les Résultats Centralisés De +275%.
+    </div>
+ 
+    <button class="btn-download">📄 Télécharger le PV Original</button>
+  </div>
+</div>
+ 
+<div class="bottom-stats">
+  <div class="bottom-stat">
+    <div class="bottom-stat-label">NOMBRE DE NŒUDS CONNECTÉS</div>
+    <div class="bottom-stat-value">5</div>
+  </div>
+  <div class="bottom-stat">
+    <div class="bottom-stat-label">DERNIÈRE PREUVE ZK</div>
+    <div class="zk-proof">
+      <div class="zk-icon">📊</div>
+      <div>
+        <div class="zk-name">zk-snark</div>
+        <div class="zk-status">Validité confirmée</div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-stat">
+    <div class="bottom-stat-label">TEMPS DE RÉPONSE</div>
+    <div class="bottom-stat-value">14ms</div>
+    <div class="latence-tag">LATENCE ULTRA-BASSE</div>
+  </div>
+</div>
+ 

@@ -1,0 +1,16 @@
+<div class="topbar">
+  <img
+    src="VoteLedger_logo.png"
+    alt="VoteLedger Logo"
+    class="logo"
+    (click)="navigateTo('/accueil')"
+  />
+
+  <div class="topbar-right">
+    <div class="chain-sync" *ngIf="showChainSync">
+      <span class="sync-dot"></span>
+      CHAIN SYNC : 100%
+    </div>
+    <div class="avatar-btn" aria-label="Profil"></div>
+  </div>
+</div>

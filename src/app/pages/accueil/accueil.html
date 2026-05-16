@@ -1,0 +1,50 @@
+<div class="page-container">
+  <div class="page-badge">
+    <img src="security.png" alt="Security" aria-hidden="true">
+    TRANSPARENCE TOTALE
+  </div>
+
+  <h1 class="page-title">Vérifier un Procès-Verbal</h1>
+
+  <p class="page-subtitle">
+    Saisissez l'identifiant unique de votre bureau pour<br>
+    consulter la preuve cryptographique.
+  </p>
+
+  <div class="search-box">
+    <span class="search-icon" aria-hidden="true">🔍</span>
+    <input type="text" placeholder="Entrez le numéro du PV (ex: PV-94012)" [(ngModel)]="pvNumber" (keyup.enter)="search()">
+    <button class="btn-search" (click)="search()" [disabled]="loading">
+      {{ loading ? 'Recherche...' : 'Rechercher' }}
+    </button>
+  </div>
+
+  <p *ngIf="error" class="error-msg">{{ error }}</p>
+
+  <div class="certified-card" *ngIf="verificationResult">
+    <div class="cert-icon" aria-hidden="true">
+      <span>✓</span>
+    </div>
+
+    <h2 class="cert-title">Certifié Blockchain</h2>
+
+    <p class="cert-desc">
+      Ce document a été scellé cryptographiquement et ne peut être altéré.<br>
+      Vérification du hachage : {{ verificationResult.integrityRate }} % Intègre
+    </p>
+
+    <div class="cert-meta">
+      <div class="cert-meta-item">
+        <div class="cert-meta-label">DATE DE SCEAU</div>
+        <div class="cert-meta-value">{{ verificationResult.timestamp | date:'dd MMMM yyyy - HH:mm' }}</div>
+      </div>
+
+      <div class="cert-meta-item">
+        <div class="cert-meta-label">VALIDATOR NODE</div>
+        <div class="cert-meta-value">{{ verificationResult.validatorNode }}</div>
+      </div>
+    </div>
+
+    <button class="btn-audit" (click)="viewAudit()">Voir l'audit intégral</button>
+  </div>
+</div>

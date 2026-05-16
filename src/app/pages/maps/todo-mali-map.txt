@@ -1,0 +1,6 @@
+Steps plan for Mali map update:
+1) Replace placeholder map DOM in maps.html with an embedded SVG outline of Mali.
+2) Keep pins/popup overlay above the SVG.
+3) Update maps.css to ensure SVG fills container and overlay positioning works.
+4) Run ng build / ng serve to verify.
+

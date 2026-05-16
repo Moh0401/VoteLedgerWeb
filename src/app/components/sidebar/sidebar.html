@@ -1,0 +1,58 @@
+<div class="sidebar">
+  <div class="sidebar-nav">
+    <div class="nav-item" [class.active]="currentPage === 'accueil'" (click)="navigateTo('/accueil')">
+      <img
+        class="nav-icon"
+        [src]="currentPage === 'accueil' ? 'dashboardActive.png' : 'dashboard.png'"
+        alt=""
+        aria-hidden="true"
+      >
+      Accueil
+    </div>
+
+    <div class="nav-item" [class.active]="currentPage === 'maps'" (click)="navigateTo('/maps')">
+      <img
+        class="nav-icon"
+        [src]="currentPage === 'maps' ? 'mapActive.png' : 'map.png'"
+        alt=""
+        aria-hidden="true"
+      >
+      Maps Globale
+    </div>
+
+    <div class="nav-item" [class.active]="currentPage === 'data'" (click)="navigateTo('/data')">
+      <img
+        class="nav-icon"
+        [src]="currentPage === 'data' ? 'databaseActive.png' : 'database.png'"
+        alt=""
+        aria-hidden="true"
+      >
+      Data en live
+    </div>
+
+    <div
+      class="nav-item"
+      [class.active]="currentPage === 'verification' || currentPage === 'audit'"
+      (click)="navigateTo('/verification')"
+    >
+      <img
+        class="nav-icon"
+        [src]="currentPage === 'verification' || currentPage === 'audit' ? 'shield_lockActive.png' : 'shield_lock.png'"
+        alt=""
+        aria-hidden="true"
+      >
+      Verification
+    </div>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-link">
+      <span class="mini-icon mini-help" aria-hidden="true">?</span>
+      Support
+    </div>
+    <div class="sidebar-link">
+      <span class="mini-icon mini-doc" aria-hidden="true"></span>
+      Documentation
+    </div>
+  </div>
+</div>

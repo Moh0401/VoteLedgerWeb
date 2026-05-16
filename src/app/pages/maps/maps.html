@@ -1,0 +1,273 @@
+<section class="maps-page">
+
+  <!-- ZOOM -->
+
+  <div
+    class="map-zoom-controls"
+    aria-label="Contrôles de zoom">
+
+    <button
+      class="zoom-btn"
+      (click)="zoomIn()">
+
+      +
+
+    </button>
+
+    <button
+      class="zoom-btn"
+      (click)="zoomOut()">
+
+      −
+
+    </button>
+
+  </div>
+
+  <!-- TITLE -->
+
+  <h1 class="page-title">
+
+    Maps Des Bureaux De Vote
+
+  </h1>
+
+  <!-- MAP -->
+
+  <div
+    class="map-frame"
+    id="map"
+    aria-label="Carte interactive">
+  </div>
+
+  <!-- SEARCH -->
+
+  <label class="search-box">
+
+    <span
+      class="search-icon"
+      aria-hidden="true">
+    </span>
+
+    <input
+      type="text"
+      placeholder="Rechercher un bureau"
+      [(ngModel)]="searchQuery"
+      (input)="onSearch()">
+
+  </label>
+
+  <!-- LISTE -->
+
+  <div
+    class="bureaux-list"
+    *ngIf="bureaux.length > 0">
+
+    <div
+      class="bureau-card"
+      *ngFor="let bureau of bureaux"
+      (click)="focusBureau(
+        bureau.latitude,
+        bureau.longitude
+      )">
+
+      <div class="bureau-info">
+
+        <h3>
+
+          {{ bureau.name }}
+
+          <span class="bureau-id">
+
+            #{{ bureau.id }}
+
+          </span>
+
+        </h3>
+
+        <p>
+
+          {{ bureau.commune }}
+
+        </p>
+
+      </div>
+
+      <div class="bureau-status">
+
+        <span class="status-badge">
+
+          {{ bureau.status }}
+
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SIDE PANEL -->
+
+  <div
+    class="side-panel"
+    [class.open]="selectedBureau">
+
+    <div
+      class="panel-header"
+      *ngIf="selectedBureau">
+
+      <button
+        class="close-btn"
+        (click)="closeDetails()">
+
+        &times;
+
+      </button>
+
+      <h2 class="panel-title">
+
+        Details:
+        {{ selectedBureau.name }}
+
+        <br>
+
+        ({{ selectedBureau.commune }})
+
+      </h2>
+
+    </div>
+
+    <div
+      class="panel-content"
+      *ngIf="selectedBureau">
+
+      <div class="bureau-image-container">
+
+        <img
+          src="map-preview.png"
+          alt="Bureau"
+          class="bureau-image">
+
+      </div>
+
+      <div class="info-section">
+
+        <div class="info-group">
+
+          <label>RESPONSABLE</label>
+
+          <div class="info-row">
+
+            <span class="info-value">
+
+              {{
+                selectedBureau.responsable
+                || 'Moussa TRAORE'
+              }}
+
+            </span>
+
+            <span class="badge badge-black">
+
+              ADMIN
+
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="info-group">
+
+          <label>CONTACT</label>
+
+          <div class="info-row">
+
+            <span class="info-value">
+
+              {{
+                selectedBureau.contact
+                || '+223 76 00 00 00'
+              }}
+
+            </span>
+
+            <span class="badge badge-black">
+
+              SECURE
+
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="info-group">
+
+          <label>DATE D'OUVERTURE</label>
+
+          <div class="info-row">
+
+            <span class="info-value">
+
+              {{
+                selectedBureau.dateOuverture
+                || '12 Avril 2024'
+              }}
+
+            </span>
+
+            <span class="badge badge-black">
+
+              ACTIF
+
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="info-group">
+
+          <label>STATUT</label>
+
+          <div class="info-row">
+
+            <span class="info-value">
+
+              {{
+                selectedBureau.status
+                || 'Operationnel'
+              }}
+
+            </span>
+
+            <span class="badge badge-black">
+
+              LIVE
+
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <button class="register-btn">
+
+        <img
+          src="database.png"
+          alt=""
+          class="btn-icon">
+
+        Voir le Registre Digital
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
